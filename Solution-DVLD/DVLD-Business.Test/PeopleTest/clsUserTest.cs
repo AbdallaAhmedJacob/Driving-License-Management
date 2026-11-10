@@ -38,5 +38,19 @@ namespace DVLD_Business.Test.PeopleTest
             Console.WriteLine(user.Save());
             Console.WriteLine(user.UserID);
         }
+
+        internal static void UpdateUser_SetUserData_ReturnUserBoolean()
+        {
+            clsUser user = new clsUser();
+            user.Mode = clsUser.enMode.Update;
+            user.UserID = 12;
+            user.PersonID = 89;
+            user.UserName = "user009";
+            user.Password = "1234";
+            user.Permissions = -1;
+            user.IsActive = true;
+
+            Console.WriteLine(user.Save());
+        }
     }
 }

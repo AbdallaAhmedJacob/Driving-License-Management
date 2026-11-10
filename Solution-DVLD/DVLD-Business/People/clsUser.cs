@@ -89,6 +89,22 @@ namespace DVLD.Business.People
             return this.UserID;
         }
 
+        private bool _UpdateUser()
+        {
+            if (clsUserData.IsExistUserName(this.UserName))
+            {
+                // ex
+
+                return false;
+            }
+
+            if(clsUserData.UpdateUser(UserID,UserName,Password,Permissions,IsActive))
+            {
+                return true;
+            }
+            return false;
+        }
+
         public bool Save()
         {
             
@@ -97,7 +113,7 @@ namespace DVLD.Business.People
                 case enMode.AddNew:
                     return (this._AddNewUser() != -1);
                 case enMode.Update:
-                    //return (this._UpdateUser());
+                    return (this._UpdateUser());
                 default: return false;
             }
         }

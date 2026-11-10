@@ -34,6 +34,11 @@ namespace DVLD.DataAccess.Test.PeopleDataAccessTest
             Console.WriteLine(clsUserData.UpdateUser(10, "user89", "123456789", 1, false));
         }
 
+        internal static void DeleteUser_SetUserId_ReturnBoolean()
+        {
+            Console.WriteLine(clsUserData.DeleteUserByID(5));
+        }
+
         internal static void IsExsitsUserName_SetUserName_ReturnBoolean(string userName)
         {
             Console.WriteLine(clsUserData.IsExistUserName(userName));

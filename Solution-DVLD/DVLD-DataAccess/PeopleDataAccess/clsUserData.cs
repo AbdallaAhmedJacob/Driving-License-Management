@@ -132,31 +132,31 @@ namespace DVLD.DataAccess.PeopleDataAccess
             return IsUpdated;
         }
 
-        //        public static bool DeleteUserByID(int userID)
-        //        {
-        //            bool IsDeleted = false;
-        //            if (userID == -1) return false;
+        public static bool DeleteUserByID(int userID)
+        {
+            bool IsDeleted = false;
+            if (userID < 1) return false;
 
-        //            SqlConnection connection = new SqlConnection(DataAccessSettings.ConnectionString);
-        //            string sql = @"DELETE FROM tblUsers WHERE UserID = @UserID";
-        //            SqlCommand command = new SqlCommand(sql, connection);
-        //            command.Parameters.AddWithValue("@UserID", userID);
-        //            try
-        //            {
-        //                connection.Open();
-        //                int RowsAffected = command.ExecuteNonQuery();
-        //                if (RowsAffected > 0) IsDeleted = true;
-        //            }
-        //            catch (Exception ex)
-        //            {
+            SqlConnection connection = new SqlConnection(DataAccessSettings.ConnectionString);
+            string sql = @"DELETE FROM tblUsers WHERE UserID = @UserID";
+            SqlCommand command = new SqlCommand(sql, connection);
+            command.Parameters.AddWithValue("@UserID", userID);
+            try
+            {
+                connection.Open();
+                int RowsAffected = command.ExecuteNonQuery();
+                if (RowsAffected != 0) IsDeleted = true;
+            }
+            catch (Exception ex)
+            {
 
-        //            }
-        //            finally
-        //            {
-        //                connection.Close();
-        //            }
-        //            return IsDeleted;
-        //        }
+            }
+            finally
+            {
+                connection.Close();
+            }
+            return IsDeleted;
+        }
         public static bool IsExistUserName(string UserName)
         {
             bool IsExist = false;

@@ -34,7 +34,58 @@ namespace DVLD.DataAccess.PeopleDataAccess
 
             return dtUsers;
         }
-       
+
+        public static bool GetUserByID(ref int userID,
+                                       ref int personID,
+                                       ref string userName,
+                                       ref string password,
+                                       ref int permissions,
+                                       ref bool isActive)
+        {
+            bool IsFound = false;
+            if (userID < 1) return false;
+
+            SqlConnection connection = new SqlConnection(DataAccessSettings.ConnectionString);
+            string sql = @"SELECT UserID,
+                                  PersonID,
+                                  UserName,
+                                  Password,
+                                  Permissions,
+                                  IsActive
+                           FROM tblUsers 
+                           WHERE UserID = @UserID";
+
+            SqlCommand command = new SqlCommand(sql, connection);
+            command.Parameters.AddWithValue("@UserID", userID);
+
+            try
+            {
+                connection.Open();
+                SqlDataReader reader = command.ExecuteReader();
+                if (reader.Read())
+                {
+                    userID = (int)reader["UserID"];
+                    personID = (int)reader["PersonID"];
+                    userName = (string)reader["UserName"];
+                    password = (string)reader["Password"];
+                    permissions = (int)reader["Permissions"];
+                    isActive  = (bool)reader["IsActive"];
+                   
+                    return true;
+                }
+            }
+            catch (Exception ex)
+            {
+
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return IsFound;
+        }
+
         public static int AddNewUser(int personID,
                                      string userName,
                                      string password,

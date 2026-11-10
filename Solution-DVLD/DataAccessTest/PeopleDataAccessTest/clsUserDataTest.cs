@@ -24,6 +24,35 @@ namespace DVLD.DataAccess.Test.PeopleDataAccessTest
             }
         }
 
+        internal static bool GetUserByID_SetUserID_ReturnUserData(int ID)
+        {
+            int userID = ID;
+            int personID = -1;
+            string userName = "";
+            string password = "";
+            int permissions = 0;
+            bool isActive = false;
+
+            if (clsUserData.GetUserByID(ref userID,
+                                        ref personID,
+                                        ref userName,
+                                        ref password,
+                                        ref permissions,
+                                        ref isActive))
+            {
+                Console.WriteLine(userID);
+                Console.WriteLine(personID);
+                Console.WriteLine(userName);
+                Console.WriteLine(password);
+                Console.WriteLine(permissions);
+                Console.WriteLine(isActive);
+
+                return true;
+            }
+            else
+                return false;
+        }
+
         internal static void AddNewUser_AddUserData_ReturnUserID()
         {
             Console.WriteLine(clsUserData.AddNewUser(4, "user2", "1234", -1, true));

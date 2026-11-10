@@ -22,7 +22,8 @@ namespace DVLD.Business.Test
             
             //clsUserTest.AddNewUser_AddUserData_ReturnUserID();
             //clsUserTest.GetAllUsersTest_ReurnAllUsersData();
-            clsUserTest.UpdateUser_SetUserData_ReturnUserBoolean();
+            //clsUserTest.UpdateUser_SetUserData_ReturnUserBoolean();
+            clsUserTest.FindUsersByID_SetUserID_ReurUserData();
 
         }
     }

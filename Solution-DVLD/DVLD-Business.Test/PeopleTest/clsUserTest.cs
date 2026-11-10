@@ -24,6 +24,23 @@ namespace DVLD_Business.Test.PeopleTest
             }
         }
 
+        internal static void FindUsersByID_SetUserID_ReurUserData()
+        {
+            clsUser user = clsUser.FindUserByID(1);
+            if(user == null)
+            {
+                Console.WriteLine("User Is Not Found");
+                return;
+            }
+
+            Console.WriteLine(user.Mode.ToString());
+            Console.WriteLine(user.PersonID.ToString());
+            Console.WriteLine(user.UserName.ToString());
+            Console.WriteLine(user.Password.ToString());
+            Console.WriteLine(user.Permissions.ToString());
+            Console.WriteLine(user.IsActive.ToString());
+        }
+
         internal static void AddNewUser_AddUserData_ReturnUserID()
         {
             clsUser user = new clsUser();

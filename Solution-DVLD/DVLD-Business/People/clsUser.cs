@@ -6,6 +6,7 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -34,15 +35,15 @@ namespace DVLD.Business.People
         }
 
         private clsUser(enMode mode,
-                       int person,
                        int userID,
+                       int personID,
                        string userName,
                        string password,
                        int permissions,
                        bool isActive)
         {
             Mode = mode;
-            PersonID = person;
+            PersonID = personID;
             UserID = userID;
             UserName = userName;
             Password = password;
@@ -55,6 +56,27 @@ namespace DVLD.Business.People
             DataTable dtUsers = clsUserData.GetAllUsers();
             clsUtile.TrimDataTableStrings(ref dtUsers);
             return dtUsers;
+        }
+
+        public static clsUser FindUserByID(int ID)
+        {
+            int personID = -1;
+            int userID = ID;
+            string userName = "";
+            string password = "";
+            int permissions = 0;
+            bool isActive = false;
+
+            if (clsUserData.GetUserByID(ref userID,
+                                       ref personID,
+                                       ref userName,
+                                       ref password,
+                                       ref permissions,
+                                       ref isActive))
+            {
+                return new clsUser(enMode.Update, userID, personID, userName, password, permissions, isActive);
+            }
+            else return null;
         }
 
         private int _AddNewUser()
@@ -117,5 +139,6 @@ namespace DVLD.Business.People
                 default: return false;
             }
         }
+
     }
 }

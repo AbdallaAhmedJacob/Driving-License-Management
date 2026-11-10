@@ -41,7 +41,8 @@ namespace DataAccessTest
             // 
             //clsUserDataTest.AddNewUser_AddUserData_ReturnUserID();
             //clsUserDataTest.IsExsitsUserName_SetUserName_ReturnBoolean("user2");
-            clsUserDataTest.GetAllUsersTest_ReturnAllUsersData();
+            //clsUserDataTest.GetAllUsersTest_ReturnAllUsersData();
+            clsUserDataTest.UpdateUser_AddUserData_ReturnBoolean();
 
 
             //======================================================

@@ -34,39 +34,7 @@ namespace DVLD.DataAccess.PeopleDataAccess
 
             return dtUsers;
         }
-        //        public static bool GetUserByID(ref int userID,
-        //                                       ref string userName,
-        //                                       ref string password)
-        //        {
-        //            bool IsFound = false;
-        //            if (userID == -1) return false;
-
-        //            SqlConnection connection = new SqlConnection(DataAccessSettings.ConnectionString);
-        //            string sql = @"SELECT * FROM tblUsers WHERE UserID = @UserID";
-        //            SqlCommand command = new SqlCommand(sql, connection);
-        //            command.Parameters.AddWithValue("@UserID", userID);
-
-        //            try
-        //            {
-        //                connection.Open();
-        //                SqlDataReader reader = command.ExecuteReader();
-        //                if (reader.Read())
-        //                {
-        //                    userID = (int)reader["UserID"];
-        //                    return true;
-        //                }
-        //            }
-        //            catch (Exception ex)
-        //            {
-
-        //            }
-        //            finally
-        //            {
-        //                connection.Close();
-        //            }
-
-        //            return IsFound;
-        //        }
+       
         public static int AddNewUser(int personID,
                                      string userName,
                                      string password,
@@ -119,51 +87,50 @@ namespace DVLD.DataAccess.PeopleDataAccess
             return ID;
         }
 
-        //        public static bool UpdatePerson(int userID,
-        //                                        string userName,
-        //                                        string password,
-        //                                        int permissions,
-        //                                        bool isActive)
-        //        {
-        //            bool IsUpdated = false;
+        public static bool UpdateUser(int userID,
+                                        string userName,
+                                        string password,
+                                        int permissions,
+                                        bool isActive)
+        {
+            bool IsUpdated = false;
 
-        //            SqlConnection connection = new SqlConnection(DataAccessSettings.ConnectionString);
-        //            string sql = @"UPDATE tblUsers
-        //                            SET UserID = @UserID,   
-        //                                UserName = @UserName,    
-        //                                Password = @Password,   
-        //                                Permissions = @Permissions,   
-        //                                IsActive = @IsActive,     
-        //                            WHERE UserID = @UserID";
+            SqlConnection connection = new SqlConnection(DataAccessSettings.ConnectionString);
+            string sql = @"UPDATE tblUsers
+                                    SET UserName = @UserName,    
+                                        Password = @Password,   
+                                        Permissions = @Permissions,   
+                                        IsActive = @IsActive
+                                    WHERE UserID = @UserID";
 
-        //            SqlCommand command = new SqlCommand(sql, connection);
+            SqlCommand command = new SqlCommand(sql, connection);
 
-        //            command.Parameters.AddWithValue("@UserID", userID);
-        //            command.Parameters.AddWithValue("@UserName", userName);
-        //            command.Parameters.AddWithValue("@Password", password);
-        //            command.Parameters.AddWithValue("@Permissions", permissions);
-        //            command.Parameters.AddWithValue("@IsActive", isActive);
+            command.Parameters.AddWithValue("@UserID", userID);
+            command.Parameters.AddWithValue("@UserName", userName);
+            command.Parameters.AddWithValue("@Password", password);
+            command.Parameters.AddWithValue("@Permissions", permissions);
+            command.Parameters.AddWithValue("@IsActive", isActive);
 
-        //            try
-        //            {
-        //                connection.Open();
-        //                int result = command.ExecuteNonQuery();
-        //                if (result != 0)
-        //                {
-        //                    IsUpdated = true;
-        //                }
-        //            }
-        //            catch (Exception ex)
-        //            {
+            try
+            {
+                connection.Open();
+                int result = command.ExecuteNonQuery();
+                if (result != 0)
+                {
+                    IsUpdated = true;
+                }
+            }
+            catch (Exception ex)
+            {
 
-        //            }
-        //            finally
-        //            {
-        //                connection.Close();
-        //            }
+            }
+            finally
+            {
+                connection.Close();
+            }
 
-        //            return IsUpdated;
-        //        }
+            return IsUpdated;
+        }
 
         //        public static bool DeleteUserByID(int userID)
         //        {

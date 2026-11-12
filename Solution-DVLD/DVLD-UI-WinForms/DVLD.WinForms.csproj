@@ -46,16 +46,16 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Cntrols\People\usrPerson.cs">
+    <Compile Include="People\Controls\usrPerson.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="Cntrols\People\usrPerson.Designer.cs">
+    <Compile Include="People\Controls\usrPerson.Designer.cs">
       <DependentUpon>usrPerson.cs</DependentUpon>
     </Compile>
-    <Compile Include="Cntrols\People\usrPersonCard.cs">
+    <Compile Include="People\Controls\usrPersonCard.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="Cntrols\People\usrPersonCard.Designer.cs">
+    <Compile Include="People\Controls\usrPersonCard.Designer.cs">
       <DependentUpon>usrPersonCard.cs</DependentUpon>
     </Compile>
     <Compile Include="Cntrols\usrHeader.cs">
@@ -70,30 +70,30 @@
     <Compile Include="Cntrols\usrManagementScreen.Designer.cs">
       <DependentUpon>usrManagementScreen.cs</DependentUpon>
     </Compile>
-    <Compile Include="Forms\People\frmPerson.cs">
+    <Compile Include="People\frmPerson.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Forms\People\frmPerson.Designer.cs">
+    <Compile Include="People\frmPerson.Designer.cs">
       <DependentUpon>frmPerson.cs</DependentUpon>
     </Compile>
-    <Compile Include="Forms\People\frmListPeople.cs">
+    <Compile Include="People\frmListPeople.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Forms\People\frmListPeople.Designer.cs">
+    <Compile Include="People\frmListPeople.Designer.cs">
       <DependentUpon>frmListPeople.cs</DependentUpon>
     </Compile>
-    <Compile Include="Forms\People\frmPersonDetails.cs">
+    <Compile Include="People\frmPersonDetails.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Forms\People\frmPersonDetails.Designer.cs">
+    <Compile Include="People\frmPersonDetails.Designer.cs">
       <DependentUpon>frmPersonDetails.cs</DependentUpon>
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Forms\frmMain.cs">
+    <Compile Include="frmMain.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Forms\frmMain.Designer.cs">
+    <Compile Include="frmMain.Designer.cs">
       <DependentUpon>frmMain.cs</DependentUpon>
     </Compile>
     <Compile Include="UI\clsTheme.cs" />
@@ -110,10 +110,10 @@
     <Compile Include="UI\frmTest.Designer.cs">
       <DependentUpon>frmTest.cs</DependentUpon>
     </Compile>
-    <EmbeddedResource Include="Cntrols\People\usrPerson.resx">
+    <EmbeddedResource Include="People\Controls\usrPerson.resx">
       <DependentUpon>usrPerson.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Cntrols\People\usrPersonCard.resx">
+    <EmbeddedResource Include="People\Controls\usrPersonCard.resx">
       <DependentUpon>usrPersonCard.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Cntrols\usrHeader.resx">
@@ -122,13 +122,13 @@
     <EmbeddedResource Include="Cntrols\usrManagementScreen.resx">
       <DependentUpon>usrManagementScreen.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Forms\People\frmPerson.resx">
+    <EmbeddedResource Include="People\frmPerson.resx">
       <DependentUpon>frmPerson.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Forms\People\frmListPeople.resx">
+    <EmbeddedResource Include="People\frmListPeople.resx">
       <DependentUpon>frmListPeople.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Forms\People\frmPersonDetails.resx">
+    <EmbeddedResource Include="People\frmPersonDetails.resx">
       <DependentUpon>frmPersonDetails.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
@@ -141,7 +141,7 @@
       <DependentUpon>Resources.resx</DependentUpon>
       <DesignTime>True</DesignTime>
     </Compile>
-    <EmbeddedResource Include="Forms\frmMain.resx">
+    <EmbeddedResource Include="frmMain.resx">
       <DependentUpon>frmMain.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UI\frmTest.resx">
@@ -172,6 +172,9 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Images\A_modern_clean_and_professional_vector_logo_for_a_Driving_Vehhicle_License.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Forms\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

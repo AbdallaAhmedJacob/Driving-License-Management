@@ -24,7 +24,11 @@ namespace DVLD.WinForms.Cntrols.People
 
             _Person = clsPerson.FindPersonByID(personID);
 
-            if (_Person == null) return;
+            if (_Person == null)
+            {
+                MessageBox.Show("This Person Is Not Found!");
+                return;
+            }
 
             linkEditPersonInfo.Visible = true;
 

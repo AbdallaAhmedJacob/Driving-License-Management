@@ -1,5 +1,6 @@
 ﻿using DVLD.Business.Helpers;
 using DVLD.DataAccess.PeopleDataAccess;
+using DVLD.DataAccess.Users;
 using DVLD.Shared.Utile;
 using DVLD.Shared.Validation.People;
 using System;
@@ -10,7 +11,7 @@ using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace DVLD.Business.People
+namespace DVLD.Business.Users
 {
     public class clsUser
     {
@@ -77,6 +78,37 @@ namespace DVLD.Business.People
                 return new clsUser(enMode.Update, userID, personID, userName, password, permissions, isActive);
             }
             else return null;
+        
+        }
+        public static clsUser GetUserByUserNameAndPassword(string UserName, string Password)
+        {
+            int personID = -1;
+            int userID = -1;
+            string userName = UserName;
+            string password = "";
+            int permissions = 0;
+            bool isActive = false;
+
+            if (clsUserData.GetUserByUserName(ref userID,
+                                              ref personID,
+                                              ref userName,
+                                              ref password,
+                                              ref permissions,
+                                              ref isActive))
+            {
+                if (userName == UserName && password == Password)
+                {
+                    return new clsUser(enMode.Update,
+                                       userID,
+                                       personID,
+                                       userName,
+                                       password,
+                                       permissions,
+                                       isActive);
+                }
+            }
+
+            return null;
         }
 
         private int _AddNewUser()
@@ -93,27 +125,27 @@ namespace DVLD.Business.People
                 return -1;
             }
 
-            if(clsUserData.IsExistUserName(this.UserName))
+            if(clsUserData.IsExistUserName(UserName))
             {
                 // ex
 
                 return -1;
             }
 
-            this.UserID = clsUserData.AddNewUser(this.PersonID,
-                                                 this.UserName,
-                                                 this.Password,
-                                                 this.Permissions,
-                                                 this.IsActive);
-            if (this.UserID != -1)
-                this.Mode = enMode.Update;
+            UserID = clsUserData.AddNewUser(PersonID,
+                                                 UserName,
+                                                 Password,
+                                                 Permissions,
+                                                 IsActive);
+            if (UserID != -1)
+                Mode = enMode.Update;
 
-            return this.UserID;
+            return UserID;
         }
 
         private bool _UpdateUser()
         {
-            if (clsUserData.IsExistUserName(this.UserName))
+            if (clsUserData.IsExistUserName(UserName))
             {
                 // ex
 
@@ -130,12 +162,12 @@ namespace DVLD.Business.People
         public bool Save()
         {
             
-            switch (this.Mode)
+            switch (Mode)
             {
                 case enMode.AddNew:
-                    return (this._AddNewUser() != -1);
+                    return _AddNewUser() != -1;
                 case enMode.Update:
-                    return (this._UpdateUser());
+                    return _UpdateUser();
                 default: return false;
             }
         }

@@ -1,6 +1,7 @@
 ﻿using DataAccessTest;
 using DVLD.Business.Country;
-using DVLD_Business.Test.PeopleTest;
+using DVLD.Business.Test.Auth;
+using DVLD.Business.Test.PeopleTest;
 using System;
 
 
@@ -18,12 +19,15 @@ namespace DVLD.Business.Test
             //clsPersonTest.Delete_SetPersonID_ReturnBoolean(512);
             //clsCountryTest.GetAllContris_ReturnAllCountry();
             //clsPersonTest.FindPersonByNationalNo_SetPersonNationalNo_ReturnPersonObject();
-            
-            
+
+
             //clsUserTest.AddNewUser_AddUserData_ReturnUserID();
             //clsUserTest.GetAllUsersTest_ReurnAllUsersData();
             //clsUserTest.UpdateUser_SetUserData_ReturnUserBoolean();
-            clsUserTest.FindUsersByID_SetUserID_ReurUserData();
+            //clsUserTest.FindUsersByID_SetUserID_ReurUserData();
+
+
+            clsAuthTests.Login_SetUserNameAndPassword_ReturnBoolean();
 
         }
     }

@@ -7,7 +7,11 @@ namespace DVLD.Business.Test.Auth
     {
         internal static void Login_SetUserNameAndPassword_ReturnBoolean()
         {
-            Console.WriteLine(clsAuth.Login("user1", "1234"));
+            Console.WriteLine(clsAuth.Login("user4", "1234"));
+        }
+        internal static void SignOut_ReturnBoolean()
+        {
+            Console.WriteLine(clsAuth.SignOut());
         }
     }
 }

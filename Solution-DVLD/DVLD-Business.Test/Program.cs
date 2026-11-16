@@ -25,10 +25,11 @@ namespace DVLD.Business.Test
             //clsUserTest.GetAllUsersTest_ReurnAllUsersData();
             //clsUserTest.UpdateUser_SetUserData_ReturnUserBoolean();
             //clsUserTest.FindUsersByID_SetUserID_ReurUserData();
-            clsUserTest.DeleteUser_SetUserID_ReturnBoolean();
+            //clsUserTest.DeleteUser_SetUserID_ReturnBoolean();
 
 
-            //clsAuthTests.Login_SetUserNameAndPassword_ReturnBoolean();
+            clsAuthTests.Login_SetUserNameAndPassword_ReturnBoolean();
+            clsAuthTests.SignOut_ReturnBoolean();
 
         }
     }

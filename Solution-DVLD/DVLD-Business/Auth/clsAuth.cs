@@ -21,5 +21,12 @@ namespace DVLD.Business.Auth
             }
             return false;
         }
+
+        public static bool SignOut()
+        {
+            IsLogged = false;
+            CurrentUser = null;
+            return true;
+        }
     }
 }

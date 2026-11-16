@@ -27,7 +27,7 @@ namespace DVLD.Business.Test.PeopleTest
         internal static void FindUsersByID_SetUserID_ReurUserData()
         {
             clsUser user = clsUser.FindUserByID(1);
-            if(user == null)
+            if (user == null)
             {
                 Console.WriteLine("User Is Not Found");
                 return;
@@ -68,6 +68,11 @@ namespace DVLD.Business.Test.PeopleTest
             user.IsActive = true;
 
             Console.WriteLine(user.Save());
+        }
+
+        internal static void DeleteUser_SetUserID_ReturnBoolean()
+        {
+            Console.WriteLine(clsUser.Delete(10));
         }
     }
 }

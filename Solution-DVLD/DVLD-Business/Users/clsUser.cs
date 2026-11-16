@@ -1,4 +1,5 @@
-﻿using DVLD.Business.Helpers;
+﻿using DVLD.Business.Auth;
+using DVLD.Business.Helpers;
 using DVLD.DataAccess.PeopleDataAccess;
 using DVLD.DataAccess.Users;
 using DVLD.Shared.Utile;
@@ -172,5 +173,27 @@ namespace DVLD.Business.Users
             }
         }
 
+        public static bool Delete(int userID)
+        {
+            if (userID < 1)
+            {
+                // ex
+
+                return false;
+            }
+            if (clsAuth.CurrentUser != null && clsAuth.CurrentUser.UserID == userID)
+            {
+                // ex
+
+                return false;
+            }
+
+            if (clsUserData.DeleteUserByID(userID))
+            {
+                return true;
+            }
+
+            return false;
+        }
     }
 }

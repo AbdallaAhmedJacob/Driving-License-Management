@@ -30,8 +30,10 @@ namespace DVLD.WinForms.Forms.People
 
         }
 
-        private void _Save(object sender, EventArgs e)
+        private void _Save(int personID, clsPerson.enMode mode)
         {
+            _PersonID = personID;
+            _Mode = mode;
             frmPersonCard_Load(this, EventArgs.Empty);
         }
 

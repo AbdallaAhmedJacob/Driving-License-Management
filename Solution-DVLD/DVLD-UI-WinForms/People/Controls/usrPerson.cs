@@ -14,7 +14,7 @@ namespace DVLD.WinForms.Cntrols.People
 {
     public partial class usrPerson : UserControl
     {
-        private clsPerson.enMode _Mode = clsPerson.enMode.AddNew;
+        //private clsPerson.enMode _Mode = clsPerson.enMode.AddNew;
         private clsPerson _Person = new clsPerson();
         public usrPerson()
         {
@@ -37,9 +37,7 @@ namespace DVLD.WinForms.Cntrols.People
 
         public void LoadInfo(int personID, clsPerson.enMode mode)
         {
-            _Mode = mode;
-
-            switch (_Mode)
+            switch (mode)
             {
                 case clsPerson.enMode.AddNew:
                     usrHeader.Text = "Add New Person";
@@ -214,9 +212,8 @@ namespace DVLD.WinForms.Cntrols.People
             if (_Person.Save())
             {
                 MessageBox.Show("Person Saved Saccessfuly", "Saccessfuly", MessageBoxButtons.OK);
-                _Mode = clsPerson.enMode.Update;
                 usrHeader.Title = "Edit Person Info";
-                LoadInfo(_Person.PersonID, _Mode);
+                //LoadInfo(_Person.PersonID, _Person.Mode);
             }
             else
             {
@@ -229,8 +226,7 @@ namespace DVLD.WinForms.Cntrols.People
             if (_Person.Save())
             {
                 MessageBox.Show("Person Updated Saccessfuly");
-                _Mode = clsPerson.enMode.Update;
-                LoadInfo(_Person.PersonID, _Mode);
+                LoadInfo(_Person.PersonID, _Person.Mode);
             }
             else
             {
@@ -260,7 +256,7 @@ namespace DVLD.WinForms.Cntrols.People
                 return;
             }
 
-            switch (_Mode)
+            switch (_Person.Mode)
             {
                 case clsPerson.enMode.AddNew:
                     _AddNewPerson();
@@ -354,12 +350,12 @@ namespace DVLD.WinForms.Cntrols.People
             this.FindForm()?.Close();
         }
 
-        public event EventHandler SavedClick;
+        public event Action<int, clsPerson.enMode> SavedClick;
 
         private void btnSave_Click(object sender, EventArgs e)
         {
             _Save();
-            SavedClick?.Invoke(this, e);
+            SavedClick?.Invoke(_Person.PersonID, _Person.Mode);
             //this.FindForm()?.Close();
         }
     }

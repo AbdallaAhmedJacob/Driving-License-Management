@@ -46,6 +46,12 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="frmTest.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmTest.Designer.cs">
+      <DependentUpon>frmTest.cs</DependentUpon>
+    </Compile>
     <Compile Include="People\Controls\usrPerson.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -69,6 +75,12 @@
     </Compile>
     <Compile Include="Cntrols\usrManagementScreen.Designer.cs">
       <DependentUpon>usrManagementScreen.cs</DependentUpon>
+    </Compile>
+    <Compile Include="People\Controls\usrPersonWithFilter.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="People\Controls\usrPersonWithFilter.Designer.cs">
+      <DependentUpon>usrPersonWithFilter.cs</DependentUpon>
     </Compile>
     <Compile Include="People\frmPerson.cs">
       <SubType>Form</SubType>
@@ -110,6 +122,9 @@
     <Compile Include="UI\frmTest.Designer.cs">
       <DependentUpon>frmTest.cs</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="frmTest.resx">
+      <DependentUpon>frmTest.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="People\Controls\usrPerson.resx">
       <DependentUpon>usrPerson.cs</DependentUpon>
     </EmbeddedResource>
@@ -121,6 +136,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Cntrols\usrManagementScreen.resx">
       <DependentUpon>usrManagementScreen.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="People\Controls\usrPersonWithFilter.resx">
+      <DependentUpon>usrPersonWithFilter.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="People\frmPerson.resx">
       <DependentUpon>frmPerson.cs</DependentUpon>
@@ -173,8 +191,6 @@
   <ItemGroup>
     <None Include="Images\A_modern_clean_and_professional_vector_logo_for_a_Driving_Vehhicle_License.jpg" />
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Forms\" />
-  </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

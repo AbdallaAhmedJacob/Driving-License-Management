@@ -3,6 +3,7 @@ using DVLD.Business.People;
 using DVLD.WinForms.Forms;
 using DVLD.WinForms.Forms.People;
 using DVLD.WinForms.UI;
+using System;
 using System.Windows.Forms;
 
 namespace DVLD.WinForms.Cntrols.People
@@ -20,10 +21,28 @@ namespace DVLD.WinForms.Cntrols.People
 
         public void LoadPersonData(int personID)
         {
-            if (personID < 0) return;
-
+            if (personID == -1)
+            {
+                MessageBox.Show("This Person ID Is Not Found!");
+                return;
+            }
             _Person = clsPerson.FindPersonByID(personID);
+            LoadPersonData();
+        }
 
+        public void LoadPersonData(string nationalNO)
+        {
+            if (string.IsNullOrEmpty(nationalNO))
+            {
+                MessageBox.Show("This National NO Is Not Found!");
+                return;
+            }
+            _Person = clsPerson.FindPersonByNationalNo(nationalNO);
+            LoadPersonData();
+        }
+
+        private void LoadPersonData()
+        {
             if (_Person == null)
             {
                 MessageBox.Show("This Person Is Not Found!");

@@ -20,6 +20,8 @@ namespace DVLD.WinForms.Forms.People
             usrPerson.SavedClick += _Save;
         }
 
+        public event Action<int> DataBack;
+
         // ===================================
         // Manage Person
         // ===================================
@@ -35,6 +37,8 @@ namespace DVLD.WinForms.Forms.People
             _PersonID = personID;
             _Mode = mode;
             frmPersonCard_Load(this, EventArgs.Empty);
+
+            DataBack?.Invoke(personID);
         }
 
     }

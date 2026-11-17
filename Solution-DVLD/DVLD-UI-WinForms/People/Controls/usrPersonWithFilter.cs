@@ -16,11 +16,10 @@ namespace DVLD.WinForms.People.Controls
 {
     public partial class usrPersonWithFilter : UserControl
     {
-        public usrPersonWithFilter(Action<int, clsPerson.enMode> savedClick)
+        public usrPersonWithFilter()
         {
             InitializeComponent();
             clsUIHelper.ApplyTheme(this);
-            savedClick += _Save;
         }
 
         private void usrPersonWithFilter_Load(object sender, EventArgs e)
@@ -52,15 +51,14 @@ namespace DVLD.WinForms.People.Controls
 
         private void btnAddNew_Click(object sender, EventArgs e)
         {
-            Form form = new frmPerson(-1, clsPerson.enMode.AddNew);
+            frmPerson form = new frmPerson(-1, clsPerson.enMode.AddNew);
+            form.DataBack += _Save;
             form.ShowDialog();
         }
 
-        private void _Save(int personID, clsPerson.enMode mode)
+        private void _Save(int personID)
         {
-            //    _PersonID = personID;
-            //    _Mode = mode;
-            //    frmPersonCard_Load(this, EventArgs.Empty);
+            usrPersonCard1.LoadPersonData(personID);
         }
     }
 }

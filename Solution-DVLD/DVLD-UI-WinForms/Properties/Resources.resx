@@ -121,4 +121,7 @@
   <data name="A_modern_clean_and_professional_vector_logo_for_a_Driving_Vehhicle_License" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Images\A_modern_clean_and_professional_vector_logo_for_a_Driving_Vehhicle_License.jpg;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
+  <data name="A_modern_clean_and_professional_vector_logo_for_a_Driving_Ve" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Images\A_modern_clean_and_professional_vector_logo_for_a_Driving_Ve.jpg;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
 </root>

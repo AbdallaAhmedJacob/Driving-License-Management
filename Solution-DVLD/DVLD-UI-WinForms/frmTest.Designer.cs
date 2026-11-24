@@ -28,24 +28,23 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.usrListUsers1 = new DVLD.WinForms.Users.Controls.usrListUsers();
+            this.usrLogininfo1 = new DVLD.WinForms.Users.Controls.usrLogininfo();
             this.SuspendLayout();
             // 
-            // usrListUsers1
+            // usrLogininfo1
             // 
-            this.usrListUsers1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.usrListUsers1.Location = new System.Drawing.Point(0, 0);
-            this.usrListUsers1.Name = "usrListUsers1";
-            this.usrListUsers1.Padding = new System.Windows.Forms.Padding(10);
-            this.usrListUsers1.Size = new System.Drawing.Size(926, 638);
-            this.usrListUsers1.TabIndex = 0;
+            this.usrLogininfo1.Location = new System.Drawing.Point(128, 105);
+            this.usrLogininfo1.Name = "usrLogininfo1";
+            this.usrLogininfo1.Size = new System.Drawing.Size(750, 76);
+            this.usrLogininfo1.TabIndex = 0;
+            this.usrLogininfo1.User = null;
             // 
             // frmTest
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(926, 638);
-            this.Controls.Add(this.usrListUsers1);
+            this.Controls.Add(this.usrLogininfo1);
             this.Name = "frmTest";
             this.Text = "frmTest";
             this.ResumeLayout(false);
@@ -55,6 +54,6 @@
         #endregion
 
         private People.Controls.usrPersonWithFilter usrPersonWithFilter1;
-        private Users.Controls.usrListUsers usrListUsers1;
+        private Users.Controls.usrLogininfo usrLogininfo1;
     }
 }

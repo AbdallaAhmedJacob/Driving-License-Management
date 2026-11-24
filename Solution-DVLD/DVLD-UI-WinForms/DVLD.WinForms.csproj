@@ -134,11 +134,11 @@
     <Compile Include="Users\Controls\usrListUsers.Designer.cs">
       <DependentUpon>usrListUsers.cs</DependentUpon>
     </Compile>
-    <Compile Include="Users\frmListUsers.cs">
-      <SubType>Form</SubType>
+    <Compile Include="Users\Controls\usrLogininfo.cs">
+      <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="Users\frmListUsers.Designer.cs">
-      <DependentUpon>frmListUsers.cs</DependentUpon>
+    <Compile Include="Users\Controls\usrLogininfo.Designer.cs">
+      <DependentUpon>usrLogininfo.cs</DependentUpon>
     </Compile>
     <EmbeddedResource Include="frmLogin.resx">
       <DependentUpon>frmLogin.cs</DependentUpon>
@@ -189,8 +189,8 @@
     <EmbeddedResource Include="Users\Controls\usrListUsers.resx">
       <DependentUpon>usrListUsers.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Users\frmListUsers.resx">
-      <DependentUpon>frmListUsers.cs</DependentUpon>
+    <EmbeddedResource Include="Users\Controls\usrLogininfo.resx">
+      <DependentUpon>usrLogininfo.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>

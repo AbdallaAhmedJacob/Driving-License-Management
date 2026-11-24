@@ -1,4 +1,5 @@
-﻿using System;
+﻿using DVLD.Business.Users;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -15,6 +16,7 @@ namespace DVLD.WinForms
         public frmTest()
         {
             InitializeComponent();
+            usrLogininfo1.User = clsUser.FindUserByID(11);
         }
     }
 }

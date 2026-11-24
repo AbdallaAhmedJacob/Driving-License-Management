@@ -27,8 +27,14 @@ namespace DVLD.WinForms
 
             if (clsAuth.Login(UserName, Password, out string message))
             {
-                RememberUsernameAndPassword();
-                
+                if (cbRememberMe.Checked)
+                {
+                    RememberUsernameAndPassword();
+                }
+                else
+                {
+                    File.Delete(FilePath);
+                }
                 this.Hide();
 
                 Form form = new frmMain();

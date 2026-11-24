@@ -5,6 +5,7 @@ using System;
 using System.Windows.Forms;
 using DVLD.WinForms.People.Controls;
 using DVLD.WinForms.Users.Controls;
+using DVLD.Business.Auth;
 
 namespace DVLD.WinForms.Forms
 {
@@ -14,10 +15,18 @@ namespace DVLD.WinForms.Forms
         {
             InitializeComponent();
 
-            clsUIHelper.ApplyTheme(menuMain);
-            clsUIHelper.ApplyTheme(pnlContent);
-            clsUIHelper.ApplyTheme(pnlFooter);
+            clsUIHelper.ApplyTheme(this);
+            InitializeFooter();
         }
+
+        private void InitializeFooter()
+        {
+            usrLogininfo logininfo = new usrLogininfo();
+            logininfo.User = clsAuth.CurrentUser;
+            logininfo.Dock = DockStyle.Fill;
+            pnlFooter.Controls.Add(logininfo);
+        }
+
         private void OpenConttrolInPanel(Control subctlr)
         {
             if (pnlContent.Controls.Count > 0)

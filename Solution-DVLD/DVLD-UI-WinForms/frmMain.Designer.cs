@@ -129,9 +129,9 @@
             // pnlFooter
             // 
             this.pnlFooter.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.pnlFooter.Location = new System.Drawing.Point(10, 516);
+            this.pnlFooter.Location = new System.Drawing.Point(10, 469);
             this.pnlFooter.Name = "pnlFooter";
-            this.pnlFooter.Size = new System.Drawing.Size(780, 36);
+            this.pnlFooter.Size = new System.Drawing.Size(780, 83);
             this.pnlFooter.TabIndex = 4;
             // 
             // frmMain

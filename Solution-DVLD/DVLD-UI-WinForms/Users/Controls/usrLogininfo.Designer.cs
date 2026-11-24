@@ -50,15 +50,16 @@
             this.gbUserInfo.Location = new System.Drawing.Point(0, 0);
             this.gbUserInfo.Name = "gbUserInfo";
             this.gbUserInfo.Padding = new System.Windows.Forms.Padding(10);
-            this.gbUserInfo.Size = new System.Drawing.Size(750, 76);
+            this.gbUserInfo.Size = new System.Drawing.Size(750, 51);
             this.gbUserInfo.TabIndex = 0;
             this.gbUserInfo.TabStop = false;
-            this.gbUserInfo.Text = "User Information";
+            this.gbUserInfo.Text = "Login Information";
             // 
             // lblIsActive
             // 
+            this.lblIsActive.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.lblIsActive.AutoSize = true;
-            this.lblIsActive.Location = new System.Drawing.Point(690, 30);
+            this.lblIsActive.Location = new System.Drawing.Point(690, 17);
             this.lblIsActive.Name = "lblIsActive";
             this.lblIsActive.Size = new System.Drawing.Size(28, 16);
             this.lblIsActive.TabIndex = 5;
@@ -67,8 +68,9 @@
             // 
             // label5
             // 
+            this.label5.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.label5.AutoSize = true;
-            this.label5.Location = new System.Drawing.Point(620, 30);
+            this.label5.Location = new System.Drawing.Point(620, 17);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(60, 16);
             this.label5.TabIndex = 4;
@@ -77,8 +79,9 @@
             // 
             // lblUserName
             // 
+            this.lblUserName.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.lblUserName.AutoSize = true;
-            this.lblUserName.Location = new System.Drawing.Point(423, 30);
+            this.lblUserName.Location = new System.Drawing.Point(423, 17);
             this.lblUserName.Name = "lblUserName";
             this.lblUserName.Size = new System.Drawing.Size(28, 16);
             this.lblUserName.TabIndex = 3;
@@ -87,8 +90,9 @@
             // 
             // label3
             // 
+            this.label3.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(329, 30);
+            this.label3.Location = new System.Drawing.Point(329, 17);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(79, 16);
             this.label3.TabIndex = 2;
@@ -98,7 +102,7 @@
             // lblUserID
             // 
             this.lblUserID.AutoSize = true;
-            this.lblUserID.Location = new System.Drawing.Point(69, 30);
+            this.lblUserID.Location = new System.Drawing.Point(69, 17);
             this.lblUserID.Name = "lblUserID";
             this.lblUserID.Size = new System.Drawing.Size(28, 16);
             this.lblUserID.TabIndex = 1;
@@ -108,7 +112,7 @@
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(13, 30);
+            this.label1.Location = new System.Drawing.Point(13, 17);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(55, 16);
             this.label1.TabIndex = 0;
@@ -121,7 +125,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.Controls.Add(this.gbUserInfo);
             this.Name = "usrLogininfo";
-            this.Size = new System.Drawing.Size(750, 76);
+            this.Size = new System.Drawing.Size(750, 51);
             this.Load += new System.EventHandler(this.usrLogininfo_Load);
             this.gbUserInfo.ResumeLayout(false);
             this.gbUserInfo.PerformLayout();

@@ -100,12 +100,6 @@
     <Compile Include="People\frmAddEditPerson.Designer.cs">
       <DependentUpon>frmAddEditPerson.cs</DependentUpon>
     </Compile>
-    <Compile Include="People\frmListPeople.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="People\frmListPeople.Designer.cs">
-      <DependentUpon>frmListPeople.cs</DependentUpon>
-    </Compile>
     <Compile Include="People\frmPersonDetails.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -172,9 +166,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="People\frmAddEditPerson.resx">
       <DependentUpon>frmAddEditPerson.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="People\frmListPeople.resx">
-      <DependentUpon>frmListPeople.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="People\frmPersonDetails.resx">
       <DependentUpon>frmPersonDetails.cs</DependentUpon>

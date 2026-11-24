@@ -34,11 +34,11 @@
             this.menuDrivers = new System.Windows.Forms.ToolStripMenuItem();
             this.menuUsers = new System.Windows.Forms.ToolStripMenuItem();
             this.menuAccountSettings = new System.Windows.Forms.ToolStripMenuItem();
-            this.pnlContent = new System.Windows.Forms.Panel();
-            this.pnlFooter = new System.Windows.Forms.Panel();
             this.currentUserInfoToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.chengPasswordToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.signOutToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.pnlContent = new System.Windows.Forms.Panel();
+            this.pnlFooter = new System.Windows.Forms.Panel();
             this.menuMain.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -84,7 +84,8 @@
             // 
             this.menuUsers.Name = "menuUsers";
             this.menuUsers.Size = new System.Drawing.Size(62, 24);
-            this.menuUsers.Text = "Users";
+            this.menuUsers.Text = "&Users";
+            this.menuUsers.Click += new System.EventHandler(this.menuUsers_Click);
             // 
             // menuAccountSettings
             // 
@@ -95,6 +96,24 @@
             this.menuAccountSettings.Name = "menuAccountSettings";
             this.menuAccountSettings.Size = new System.Drawing.Size(142, 24);
             this.menuAccountSettings.Text = "Account Settings";
+            // 
+            // currentUserInfoToolStripMenuItem
+            // 
+            this.currentUserInfoToolStripMenuItem.Name = "currentUserInfoToolStripMenuItem";
+            this.currentUserInfoToolStripMenuItem.Size = new System.Drawing.Size(214, 26);
+            this.currentUserInfoToolStripMenuItem.Text = "Current User Info";
+            // 
+            // chengPasswordToolStripMenuItem
+            // 
+            this.chengPasswordToolStripMenuItem.Name = "chengPasswordToolStripMenuItem";
+            this.chengPasswordToolStripMenuItem.Size = new System.Drawing.Size(214, 26);
+            this.chengPasswordToolStripMenuItem.Text = "Cheng Password";
+            // 
+            // signOutToolStripMenuItem
+            // 
+            this.signOutToolStripMenuItem.Name = "signOutToolStripMenuItem";
+            this.signOutToolStripMenuItem.Size = new System.Drawing.Size(214, 26);
+            this.signOutToolStripMenuItem.Text = "Sign Out";
             // 
             // pnlContent
             // 
@@ -114,24 +133,6 @@
             this.pnlFooter.Name = "pnlFooter";
             this.pnlFooter.Size = new System.Drawing.Size(780, 36);
             this.pnlFooter.TabIndex = 4;
-            // 
-            // currentUserInfoToolStripMenuItem
-            // 
-            this.currentUserInfoToolStripMenuItem.Name = "currentUserInfoToolStripMenuItem";
-            this.currentUserInfoToolStripMenuItem.Size = new System.Drawing.Size(224, 26);
-            this.currentUserInfoToolStripMenuItem.Text = "Current User Info";
-            // 
-            // chengPasswordToolStripMenuItem
-            // 
-            this.chengPasswordToolStripMenuItem.Name = "chengPasswordToolStripMenuItem";
-            this.chengPasswordToolStripMenuItem.Size = new System.Drawing.Size(224, 26);
-            this.chengPasswordToolStripMenuItem.Text = "Cheng Password";
-            // 
-            // signOutToolStripMenuItem
-            // 
-            this.signOutToolStripMenuItem.Name = "signOutToolStripMenuItem";
-            this.signOutToolStripMenuItem.Size = new System.Drawing.Size(224, 26);
-            this.signOutToolStripMenuItem.Text = "Sign Out";
             // 
             // frmMain
             // 

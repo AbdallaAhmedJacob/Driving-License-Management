@@ -58,6 +58,12 @@
     <Compile Include="frmTest.Designer.cs">
       <DependentUpon>frmTest.cs</DependentUpon>
     </Compile>
+    <Compile Include="People\Controls\usrListPeople.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="People\Controls\usrListPeople.Designer.cs">
+      <DependentUpon>usrListPeople.cs</DependentUpon>
+    </Compile>
     <Compile Include="People\Controls\usrPerson.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -88,11 +94,11 @@
     <Compile Include="People\Controls\usrPersonWithFilter.Designer.cs">
       <DependentUpon>usrPersonWithFilter.cs</DependentUpon>
     </Compile>
-    <Compile Include="People\frmPerson.cs">
+    <Compile Include="People\frmAddEditPerson.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="People\frmPerson.Designer.cs">
-      <DependentUpon>frmPerson.cs</DependentUpon>
+    <Compile Include="People\frmAddEditPerson.Designer.cs">
+      <DependentUpon>frmAddEditPerson.cs</DependentUpon>
     </Compile>
     <Compile Include="People\frmListPeople.cs">
       <SubType>Form</SubType>
@@ -128,11 +134,26 @@
     <Compile Include="UI\frmTest.Designer.cs">
       <DependentUpon>frmTest.cs</DependentUpon>
     </Compile>
+    <Compile Include="Users\Controls\usrListUsers.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Users\Controls\usrListUsers.Designer.cs">
+      <DependentUpon>usrListUsers.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Users\frmListUsers.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Users\frmListUsers.Designer.cs">
+      <DependentUpon>frmListUsers.cs</DependentUpon>
+    </Compile>
     <EmbeddedResource Include="frmLogin.resx">
       <DependentUpon>frmLogin.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmTest.resx">
       <DependentUpon>frmTest.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="People\Controls\usrListPeople.resx">
+      <DependentUpon>usrListPeople.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="People\Controls\usrPerson.resx">
       <DependentUpon>usrPerson.cs</DependentUpon>
@@ -149,8 +170,8 @@
     <EmbeddedResource Include="People\Controls\usrPersonWithFilter.resx">
       <DependentUpon>usrPersonWithFilter.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="People\frmPerson.resx">
-      <DependentUpon>frmPerson.cs</DependentUpon>
+    <EmbeddedResource Include="People\frmAddEditPerson.resx">
+      <DependentUpon>frmAddEditPerson.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="People\frmListPeople.resx">
       <DependentUpon>frmListPeople.cs</DependentUpon>
@@ -173,6 +194,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="UI\frmTest.resx">
       <DependentUpon>frmTest.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Users\Controls\usrListUsers.resx">
+      <DependentUpon>usrListUsers.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Users\frmListUsers.resx">
+      <DependentUpon>frmListUsers.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
@@ -203,5 +230,6 @@
   <ItemGroup>
     <None Include="Images\A_modern_clean_and_professional_vector_logo_for_a_Driving_Ve.jpg" />
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

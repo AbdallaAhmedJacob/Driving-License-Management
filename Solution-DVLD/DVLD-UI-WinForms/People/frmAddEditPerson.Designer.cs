@@ -1,6 +1,6 @@
-﻿namespace DVLD.WinForms.Forms.People
+﻿namespace DVLD.WinForms.People
 {
-    partial class frmPerson
+    partial class frmAddEditPerson
     {
         /// <summary>
         /// Required designer variable.

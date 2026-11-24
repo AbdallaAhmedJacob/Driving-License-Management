@@ -30,7 +30,6 @@
         {
             this.components = new System.ComponentModel.Container();
             this.pnlToolbar = new System.Windows.Forms.Panel();
-            this.pnlFilterContainer = new System.Windows.Forms.Panel();
             this.txtSearch = new System.Windows.Forms.TextBox();
             this.cbFilterBy = new System.Windows.Forms.ComboBox();
             this.lblFilterBy = new System.Windows.Forms.Label();
@@ -43,7 +42,6 @@
             this.cmsPeopleOptions = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.usrHeaderManagementScreen = new DVLD.WinForms.Cntrols.usrHeader();
             this.pnlToolbar.SuspendLayout();
-            this.pnlFilterContainer.SuspendLayout();
             this.pnlFooter.SuspendLayout();
             this.pnlGridContainer.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvResults)).BeginInit();
@@ -51,7 +49,7 @@
             // 
             // pnlToolbar
             // 
-            this.pnlToolbar.Controls.Add(this.pnlFilterContainer);
+            this.pnlToolbar.Controls.Add(this.txtSearch);
             this.pnlToolbar.Controls.Add(this.cbFilterBy);
             this.pnlToolbar.Controls.Add(this.lblFilterBy);
             this.pnlToolbar.Controls.Add(this.btnAddNew);
@@ -62,22 +60,12 @@
             this.pnlToolbar.Size = new System.Drawing.Size(634, 50);
             this.pnlToolbar.TabIndex = 0;
             // 
-            // pnlFilterContainer
-            // 
-            this.pnlFilterContainer.Controls.Add(this.txtSearch);
-            this.pnlFilterContainer.Location = new System.Drawing.Point(206, 2);
-            this.pnlFilterContainer.Name = "pnlFilterContainer";
-            this.pnlFilterContainer.Size = new System.Drawing.Size(200, 52);
-            this.pnlFilterContainer.TabIndex = 1;
-            // 
             // txtSearch
             // 
-            this.txtSearch.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.txtSearch.Location = new System.Drawing.Point(0, 0);
+            this.txtSearch.Location = new System.Drawing.Point(222, 14);
             this.txtSearch.Name = "txtSearch";
-            this.txtSearch.Size = new System.Drawing.Size(200, 22);
-            this.txtSearch.TabIndex = 1;
-            this.txtSearch.Tag = "Control";
+            this.txtSearch.Size = new System.Drawing.Size(183, 22);
+            this.txtSearch.TabIndex = 3;
             this.txtSearch.TextChanged += new System.EventHandler(this.txtSearch_TextChanged);
             this.txtSearch.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtSearch_KeyPress);
             // 
@@ -204,8 +192,6 @@
             this.Size = new System.Drawing.Size(654, 434);
             this.pnlToolbar.ResumeLayout(false);
             this.pnlToolbar.PerformLayout();
-            this.pnlFilterContainer.ResumeLayout(false);
-            this.pnlFilterContainer.PerformLayout();
             this.pnlFooter.ResumeLayout(false);
             this.pnlFooter.PerformLayout();
             this.pnlGridContainer.ResumeLayout(false);
@@ -216,18 +202,17 @@
 
         #endregion
 
-        private usrHeader usrHeaderManagementScreen;
-        private System.Windows.Forms.Panel pnlToolbar;
-        private System.Windows.Forms.TextBox txtSearch;
-        private System.Windows.Forms.ComboBox cbFilterBy;
-        private System.Windows.Forms.Label lblFilterBy;
-        private System.Windows.Forms.Button btnAddNew;
-        private System.Windows.Forms.Panel pnlFooter;
-        private System.Windows.Forms.Label lblRecordsCount;
-        private System.Windows.Forms.Button btnClose;
-        private System.Windows.Forms.Panel pnlGridContainer;
-        private System.Windows.Forms.DataGridView dgvResults;
-        private System.Windows.Forms.ContextMenuStrip cmsPeopleOptions;
-        private System.Windows.Forms.Panel pnlFilterContainer;
+        protected usrHeader usrHeaderManagementScreen;
+        protected System.Windows.Forms.Panel pnlToolbar;
+        protected System.Windows.Forms.ComboBox cbFilterBy;
+        protected System.Windows.Forms.Label lblFilterBy;
+        protected System.Windows.Forms.Button btnAddNew;
+        protected System.Windows.Forms.Panel pnlFooter;
+        protected System.Windows.Forms.Label lblRecordsCount;
+        protected System.Windows.Forms.Button btnClose;
+        protected System.Windows.Forms.Panel pnlGridContainer;
+        protected System.Windows.Forms.DataGridView dgvResults;
+        protected System.Windows.Forms.ContextMenuStrip cmsPeopleOptions;
+        protected System.Windows.Forms.TextBox txtSearch;
     }
 }

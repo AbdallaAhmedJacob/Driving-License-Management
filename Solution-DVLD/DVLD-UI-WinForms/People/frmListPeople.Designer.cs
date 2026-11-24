@@ -1,4 +1,4 @@
-﻿namespace DVLD.WinForms.Forms.People
+﻿namespace DVLD.WinForms.People
 {
     partial class frmListPeople
     {
@@ -66,7 +66,7 @@
             // rdFemale
             // 
             this.rdFemale.AutoSize = true;
-            this.rdFemale.Location = new System.Drawing.Point(119, -2);
+            this.rdFemale.Location = new System.Drawing.Point(108, -2);
             this.rdFemale.Name = "rdFemale";
             this.rdFemale.Size = new System.Drawing.Size(78, 24);
             this.rdFemale.TabIndex = 1;

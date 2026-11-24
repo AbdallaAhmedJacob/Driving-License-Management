@@ -1,7 +1,10 @@
-﻿using DVLD.WinForms.Forms.People;
+﻿using DVLD.WinForms.People;
+using DVLD.WinForms.Users;
 using DVLD.WinForms.UI;
 using System;
 using System.Windows.Forms;
+using DVLD.WinForms.People.Controls;
+using DVLD.WinForms.Users.Controls;
 
 namespace DVLD.WinForms.Forms
 {
@@ -15,7 +18,7 @@ namespace DVLD.WinForms.Forms
             clsUIHelper.ApplyTheme(pnlContent);
             clsUIHelper.ApplyTheme(pnlFooter);
         }
-        private void OpenFormInPanel(Form subForm)
+        private void OpenConttrolInPanel(Control subctlr)
         {
             if (pnlContent.Controls.Count > 0)
             {
@@ -23,20 +26,23 @@ namespace DVLD.WinForms.Forms
                 oldControl.Dispose();
             }
 
-            subForm.TopLevel = false;
-            subForm.FormBorderStyle = FormBorderStyle.None;
-            subForm.Dock = DockStyle.Fill;
+            subctlr.Dock = DockStyle.Fill;
 
-            pnlContent.Controls.Add(subForm);
-            pnlContent.Tag = subForm;
-            subForm.Show();
+            pnlContent.Controls.Add(subctlr);
+            pnlContent.Tag = subctlr;
+            subctlr.Show();
         }
 
         private void menuPeople_Click(object sender, EventArgs e)
         {
-            frmListPeople frm = new frmListPeople();
-            OpenFormInPanel(frm);
+            UserControl control = new usrListPeople();
+            OpenConttrolInPanel(control);
         }
 
+        private void menuUsers_Click(object sender, EventArgs e)
+        {
+            UserControl control = new usrListUsers();
+            OpenConttrolInPanel(control);
+        }
     }
 }

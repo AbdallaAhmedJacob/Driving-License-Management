@@ -4,14 +4,14 @@ using DVLD.Business.People;
 using System.Windows.Forms;
 using DVLD.WinForms.UI;
 
-namespace DVLD.WinForms.Forms.People
+namespace DVLD.WinForms.People
 {
-    public partial class frmPerson : frmBase
+    public partial class frmAddEditPerson : frmBase
     {
         private int _PersonID = -1;
         private clsPerson.enMode _Mode;
 
-        public frmPerson(int personID, clsPerson.enMode mode)
+        public frmAddEditPerson(int personID, clsPerson.enMode mode)
         {
             InitializeComponent();
             _PersonID = personID;

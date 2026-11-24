@@ -88,7 +88,7 @@ namespace DVLD.WinForms
             this.btnLogin.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.btnLogin.Name = "btnLogin";
             this.btnLogin.Size = new System.Drawing.Size(119, 45);
-            this.btnLogin.TabIndex = 2;
+            this.btnLogin.TabIndex = 0;
             this.btnLogin.Tag = "Primary";
             this.btnLogin.Text = "Login";
             this.btnLogin.UseVisualStyleBackColor = true;

@@ -1,6 +1,6 @@
 ﻿using DVLD.WinForms.UI;
 
-namespace DVLD.WinForms.Forms.People
+namespace DVLD.WinForms.People
 {
     public partial class frmPersonDetails : frmBase
     {

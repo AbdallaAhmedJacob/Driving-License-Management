@@ -1,4 +1,4 @@
-﻿namespace DVLD.WinForms.Forms.People
+﻿namespace DVLD.WinForms.People
 {
     partial class frmPersonDetails
     {

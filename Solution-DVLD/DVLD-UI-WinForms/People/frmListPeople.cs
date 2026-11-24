@@ -5,7 +5,7 @@ using System;
 using System.Data;
 using System.Windows.Forms;
 
-namespace DVLD.WinForms.Forms.People
+namespace DVLD.WinForms.People
 {
     public partial class frmListPeople : frmBase
     {
@@ -91,7 +91,6 @@ namespace DVLD.WinForms.Forms.People
                     dtpDateFilter.Visible = false;
                     
                     pnlGenderFilter.Dock = DockStyle.Fill;
-                    usrManagePeople.FilterContainer.Controls.Add(pnlGenderFilter);
                     pnlGenderFilter.Visible = true;
                     break;
                 case "Date Of Birth":
@@ -99,7 +98,6 @@ namespace DVLD.WinForms.Forms.People
                     pnlGenderFilter.Visible = false;
 
                     dtpDateFilter.Dock = DockStyle.Fill;
-                    usrManagePeople.FilterContainer.Controls.Add(dtpDateFilter);
                     dtpDateFilter.Visible = true;
                     break;
                 default:
@@ -170,7 +168,7 @@ namespace DVLD.WinForms.Forms.People
         // ===================================
         private void _OpenPersonCard(int personID, clsPerson.enMode mode)
         {
-            using (var frm = new frmPerson(personID, mode))
+            using (var frm = new frmAddEditPerson(personID, mode))
             {
                 if (frm.ShowDialog(this) == DialogResult.OK)
                 {

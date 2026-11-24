@@ -52,12 +52,7 @@ namespace DVLD.WinForms.Cntrols
             get { return txtSearch.Visible; }
             set { txtSearch.Visible = value; }
         }
-
-        public Panel FilterContainer
-        {
-            get { return pnlFilterContainer; }
-        }
-
+        
         public string[] NumericFilterFields { get; set; }
 
         public int SelectedID
@@ -66,7 +61,7 @@ namespace DVLD.WinForms.Cntrols
             {
                 if (dgvResults.CurrentRow != null)
                 {
-                    return Convert.ToInt32(dgvResults.CurrentRow.Cells["Person ID"].Value);
+                    return Convert.ToInt32(dgvResults.CurrentRow.Cells[0].Value);
                 }
                 return -1;
             }

@@ -1,6 +1,6 @@
 ﻿using DVLD.Business.Country;
 using DVLD.Business.People;
-using DVLD.WinForms.Forms.People;
+using DVLD.WinForms.People;
 using DVLD.WinForms.UI;
 using DVLD.Shared.Validation.People;
 using System;

@@ -1,7 +1,7 @@
 ﻿using DVLD.Business.Country;
 using DVLD.Business.People;
 using DVLD.WinForms.Forms;
-using DVLD.WinForms.Forms.People;
+using DVLD.WinForms.People;
 using DVLD.WinForms.UI;
 using System;
 using System.Windows.Forms;
@@ -92,7 +92,7 @@ namespace DVLD.WinForms.Cntrols.People
         private void linkEditPersonInfo_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
             if(_Person.PersonID < 1) return;
-            Form form = new frmPerson(_Person.PersonID, clsPerson.enMode.Update);
+            Form form = new frmAddEditPerson(_Person.PersonID, clsPerson.enMode.Update);
             form.ShowDialog();
             LoadPersonData(_Person.PersonID);
         }

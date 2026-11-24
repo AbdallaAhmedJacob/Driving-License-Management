@@ -1,6 +1,6 @@
 ﻿using DVLD.Business.People;
 using DVLD.WinForms.Cntrols.People;
-using DVLD.WinForms.Forms.People;
+using DVLD.WinForms.People;
 using DVLD.WinForms.UI;
 using System;
 using System.Collections.Generic;
@@ -51,7 +51,7 @@ namespace DVLD.WinForms.People.Controls
 
         private void btnAddNew_Click(object sender, EventArgs e)
         {
-            frmPerson form = new frmPerson(-1, clsPerson.enMode.AddNew);
+            frmAddEditPerson form = new frmAddEditPerson(-1, clsPerson.enMode.AddNew);
             form.DataBack += _Save;
             form.ShowDialog();
         }

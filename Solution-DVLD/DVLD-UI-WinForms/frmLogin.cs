@@ -1,5 +1,4 @@
 ﻿using DVLD.Business.Auth;
-using DVLD.Business.Users;
 using DVLD.WinForms.Forms;
 using DVLD.WinForms.UI;
 using System;
@@ -18,7 +17,7 @@ namespace DVLD.WinForms
         public frmLogin()
         {
             InitializeComponent();
-            //clsUIHelper.ApplyTheme(this);
+            clsUIHelper.ApplyTheme(this);
         }
 
         private void Login()

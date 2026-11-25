@@ -1,4 +1,5 @@
-﻿using DVLD.Business.People;
+﻿using DVLD.Business.Auth;
+using DVLD.Business.People;
 using DVLD.Business.Users;
 using DVLD.WinForms.UI;
 using System;
@@ -47,6 +48,7 @@ namespace DVLD.WinForms.Users.Controls
             usersMenu.Items.Add("Add New User", null, AddNewUser_Click);
             usersMenu.Items.Add("Edit", null, Edit_Click);
             usersMenu.Items.Add("Delete", null, Delete_Click);
+            usersMenu.Items.Add("Change Password", null, ChangePassword_Click);
             // Change Password
 
             usrManageUsers.GridContextMenu = usersMenu;
@@ -163,9 +165,9 @@ namespace DVLD.WinForms.Users.Controls
 
         private void ShowDetails_Click(object sender, EventArgs e)
         {
-            ////MessageBox.Show("Show Details Will Be Here");
-            //Form form = new frmPersonDetails(usrManageUsers.SelectedID);
-            //form.ShowDialog();
+            //MessageBox.Show("Show Details Will Be Here");
+            Form form = new frmUserInfo(clsAuth.CurrentUser);
+            form.ShowDialog();
 
         }
 
@@ -202,6 +204,12 @@ namespace DVLD.WinForms.Users.Controls
             //    }
             //}
         }
+
+        private void ChangePassword_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show("Change Password Will Be Here");
+        }
+
 
         // ===================================
         // Helpers

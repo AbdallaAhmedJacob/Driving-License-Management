@@ -49,7 +49,6 @@ namespace DVLD.WinForms.Users.Controls
             usersMenu.Items.Add("Edit", null, Edit_Click);
             usersMenu.Items.Add("Delete", null, Delete_Click);
             usersMenu.Items.Add("Change Password", null, ChangePassword_Click);
-            // Change Password
 
             usrManageUsers.GridContextMenu = usersMenu;
 
@@ -166,22 +165,29 @@ namespace DVLD.WinForms.Users.Controls
         private void ShowDetails_Click(object sender, EventArgs e)
         {
             //MessageBox.Show("Show Details Will Be Here");
-            Form form = new frmUserInfo(clsAuth.CurrentUser);
-            form.ShowDialog();
-
+            clsUser user = clsUser.FindUserByID(usrManageUsers.SelectedID);
+            if (user != null)
+            {
+                Form form = new frmUserInfo(user);
+                form.ShowDialog();
+            }
         }
 
         private void AddNewUser_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Add New User Will Be Here");
+            //MessageBox.Show("Add New User Will Be Here");
 
-            //_OpenPersonCard(-1, clsPerson.enMode.AddNew);
+            frmAddEditUser frm = new frmAddEditUser(-1, clsUser.enMode.AddNew);
+            frm.DataBack += Databak;
+            frm.ShowDialog();
         }
         private void Edit_Click(object sender, EventArgs e)
         {
             //MessageBox.Show("Edit Will Be Here");
 
-            //_OpenPersonCard(usrManageUsers.SelectedID, clsPerson.enMode.Update);
+            frmAddEditUser frm = new frmAddEditUser(usrManageUsers.SelectedID, clsUser.enMode.Update);
+            frm.DataBack += Databak;
+            frm.ShowDialog();
         }
         private void Delete_Click(object sender, EventArgs e)
         {
@@ -214,6 +220,11 @@ namespace DVLD.WinForms.Users.Controls
         // ===================================
         // Helpers
         // ===================================
+
+        private void Databak(object sender, int userID)
+        {
+            _RefreshUsersList();
+        }
 
         private void _RefreshUsersList()
         {

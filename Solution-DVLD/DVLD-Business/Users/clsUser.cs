@@ -3,6 +3,7 @@ using DVLD.Business.Helpers;
 using DVLD.DataAccess.PeopleDataAccess;
 using DVLD.DataAccess.Users;
 using DVLD.Shared.Utile;
+using DVLD.Shared.Validation;
 using DVLD.Shared.Validation.People;
 using System;
 using System.Collections.Generic;
@@ -81,6 +82,27 @@ namespace DVLD.Business.Users
             else return null;
         
         }
+        public static clsUser FindUserByUserName(string UserName)
+        {
+            int personID = -1;
+            int userID = -1;
+            string userName = UserName;
+            string password = "";
+            int permissions = 0;
+            bool isActive = false;
+
+            if (clsUserData.GetUserByUserName(ref userID,
+                                       ref personID,
+                                       ref userName,
+                                       ref password,
+                                       ref permissions,
+                                       ref isActive))
+            {
+                return new clsUser(enMode.Update, userID, personID, userName, password, permissions, isActive);
+            }
+            else return null;        
+        }
+
         public static clsUser GetUserByUserNameAndPassword(string UserName, string Password)
         {
             int personID = -1;
@@ -115,9 +137,16 @@ namespace DVLD.Business.Users
         private int _AddNewUser()
         {
             if (this == null)
-            {
+            {                
                 return -1;
                 // ex
+            }
+            if(!clsUserValidation.ValidateUserInfo(PersonID,
+                                                  UserName,
+                                                  Password,
+                                                  out string errorMessage))
+            {
+                return -1;
             }
 
             if(clsPersonData.IsLinkedToUser(PersonID))

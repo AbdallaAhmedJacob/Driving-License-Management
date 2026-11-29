@@ -42,6 +42,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Utile\clsUtile.cs" />
+    <Compile Include="Validation\clsUserValidation.cs" />
     <Compile Include="Validation\People\clsPersonValidation.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>

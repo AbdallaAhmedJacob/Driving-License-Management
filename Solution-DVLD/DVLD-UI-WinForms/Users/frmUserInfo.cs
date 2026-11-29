@@ -13,13 +13,11 @@ using System.Windows.Forms;
 
 namespace DVLD.WinForms.Users
 {
-    public partial class frmUserInfo : Form
+    public partial class frmUserInfo : frmBase
     {
         public frmUserInfo(clsUser user)
         {
             InitializeComponent();
-
-            clsUIHelper.ApplyTheme(this);
 
             usrPersonCard1.LoadPersonData(user.PersonID);
             usrLogininfo1.User = user;

@@ -190,6 +190,7 @@ namespace DVLD.DataAccess.Users
         }
 
         public static bool UpdateUser(int userID,
+                                        int personID,
                                         string userName,
                                         string password,
                                         int permissions,
@@ -199,7 +200,8 @@ namespace DVLD.DataAccess.Users
 
             SqlConnection connection = new SqlConnection(DataAccessSettings.ConnectionString);
             string sql = @"UPDATE tblUsers
-                                    SET UserName = @UserName,    
+                                    SET PersonID = @PersonID,
+                                        UserName = @UserName,    
                                         Password = @Password,   
                                         Permissions = @Permissions,   
                                         IsActive = @IsActive
@@ -207,6 +209,7 @@ namespace DVLD.DataAccess.Users
 
             SqlCommand command = new SqlCommand(sql, connection);
 
+            command.Parameters.AddWithValue("@PersonID", personID);
             command.Parameters.AddWithValue("@UserID", userID);
             command.Parameters.AddWithValue("@UserName", userName);
             command.Parameters.AddWithValue("@Password", password);

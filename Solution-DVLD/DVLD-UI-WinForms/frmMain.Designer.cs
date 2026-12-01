@@ -100,20 +100,23 @@
             // currentUserInfoToolStripMenuItem
             // 
             this.currentUserInfoToolStripMenuItem.Name = "currentUserInfoToolStripMenuItem";
-            this.currentUserInfoToolStripMenuItem.Size = new System.Drawing.Size(214, 26);
+            this.currentUserInfoToolStripMenuItem.Size = new System.Drawing.Size(224, 26);
             this.currentUserInfoToolStripMenuItem.Text = "Current User Info";
+            this.currentUserInfoToolStripMenuItem.Click += new System.EventHandler(this.currentUserInfoToolStripMenuItem_Click);
             // 
             // chengPasswordToolStripMenuItem
             // 
             this.chengPasswordToolStripMenuItem.Name = "chengPasswordToolStripMenuItem";
-            this.chengPasswordToolStripMenuItem.Size = new System.Drawing.Size(214, 26);
+            this.chengPasswordToolStripMenuItem.Size = new System.Drawing.Size(224, 26);
             this.chengPasswordToolStripMenuItem.Text = "Cheng Password";
+            this.chengPasswordToolStripMenuItem.Click += new System.EventHandler(this.chengPasswordToolStripMenuItem_Click);
             // 
             // signOutToolStripMenuItem
             // 
             this.signOutToolStripMenuItem.Name = "signOutToolStripMenuItem";
-            this.signOutToolStripMenuItem.Size = new System.Drawing.Size(214, 26);
+            this.signOutToolStripMenuItem.Size = new System.Drawing.Size(224, 26);
             this.signOutToolStripMenuItem.Text = "Sign Out";
+            this.signOutToolStripMenuItem.Click += new System.EventHandler(this.signOutToolStripMenuItem_Click);
             // 
             // pnlContent
             // 

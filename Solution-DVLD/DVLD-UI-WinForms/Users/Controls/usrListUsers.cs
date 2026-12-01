@@ -151,17 +151,7 @@ namespace DVLD.WinForms.Users.Controls
         // ===================================
         // Manage User
         // ===================================
-        private void _OpenPersonCard(int personID, clsPerson.enMode mode)
-        {
-            //using (var frm = new frmPerson(personID, mode))
-            //{
-            //    if (frm.ShowDialog(this) == DialogResult.OK)
-            //    {
-            //        _RefreshUsersList();
-            //    }
-            //}
-        }
-
+      
         private void ShowDetails_Click(object sender, EventArgs e)
         {
             //MessageBox.Show("Show Details Will Be Here");
@@ -191,29 +181,30 @@ namespace DVLD.WinForms.Users.Controls
         }
         private void Delete_Click(object sender, EventArgs e)
         {
-            //MessageBox.Show("Delete Will Be Here");
+            int userID = usrManageUsers.SelectedID;
+            if (userID == -1) return;
 
-            //int personID = usrManageUsers.SelectedID;
-            //if (personID == -1) return;
-
-            //if (MessageBox.Show("Are you sure you want to delete this person?", "Confirm Delete",
-            //    MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
-            //{
-            //    if (clsPerson.Delete(personID))
-            //    {
-            //        MessageBox.Show("Person deleted successfully.", "Deleted", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            //        _RefreshPeopleList();
-            //    }
-            //    else
-            //    {
-            //        MessageBox.Show("Could not delete person because it has data linked to it.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            //    }
-            //}
+            if (MessageBox.Show("Are you sure you want to delete this user?", "Confirm Delete",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
+            {
+                if (clsUser.Delete(userID))
+                {
+                    MessageBox.Show("user deleted successfully.", "Deleted", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    _RefreshUsersList();
+                }
+                else
+                {
+                    MessageBox.Show("Could not delete user because it has data linked to it.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
         }
 
         private void ChangePassword_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Change Password Will Be Here");
+            //MessageBox.Show("Change Password Will Be Here");
+
+            Form form = new frmChangePassword(usrManageUsers.SelectedID);
+            form.ShowDialog();
         }
 
 

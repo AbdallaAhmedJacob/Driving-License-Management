@@ -5,7 +5,7 @@ using System;
 using System.Windows.Forms;
 using DVLD.WinForms.People.Controls;
 using DVLD.WinForms.Users.Controls;
-using DVLD.Business.Auth;
+using static DVLD.Business.Auth.clsAuth;
 
 namespace DVLD.WinForms.Forms
 {
@@ -22,7 +22,7 @@ namespace DVLD.WinForms.Forms
         private void InitializeFooter()
         {
             usrLogininfo logininfo = new usrLogininfo();
-            logininfo.User = clsAuth.CurrentUser;
+            logininfo.User = CurrentUser;
             logininfo.Dock = DockStyle.Fill;
             pnlFooter.Controls.Add(logininfo);
         }
@@ -52,6 +52,33 @@ namespace DVLD.WinForms.Forms
         {
             UserControl control = new usrListUsers();
             OpenConttrolInPanel(control);
+        }
+
+        private void currentUserInfoToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (CurrentUser != null)
+            {
+                Form form = new frmUserInfo(CurrentUser);
+
+                form.ShowDialog();
+
+            }
+        }
+
+        private void signOutToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            SignOut();
+            this.Hide();
+            this.Close();
+
+            Form form = new frmLogin();
+            form.ShowDialog();
+        }
+
+        private void chengPasswordToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmChangePassword form = new frmChangePassword(CurrentUser.UserID);
+            form.ShowDialog();
         }
     }
 }

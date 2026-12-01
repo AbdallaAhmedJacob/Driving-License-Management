@@ -52,6 +52,8 @@ namespace DVLD.WinForms.Users
 
             usrPersonWithFilter.SelectedPerson = clsPerson.FindPersonByID(user.PersonID);
             txtUserName.Text = user.UserName;
+            txtPassword.Text = user.Password;
+            txtConfirmPassword.Text = user.Password;
         }
 
         //=======================================================
@@ -90,10 +92,10 @@ namespace DVLD.WinForms.Users
                 MessageBox.Show("User Added Fiald", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
-        private void UpdatreUser()
+        private void UpdateUser()
         {
             FillUserDataFromForm();
-            if(clsUserValidation.ValidateUserInfo(user.PersonID,
+            if(!clsUserValidation.ValidateUserInfo(user.PersonID,
                                                   user.UserName,
                                                   user.Password,
                                                   out string errorMessage))
@@ -130,7 +132,7 @@ namespace DVLD.WinForms.Users
                     AddNewUser();
                     break;
                 case clsUser.enMode.Update:
-                    UpdatreUser();
+                    UpdateUser();
                     break;
             }
         }

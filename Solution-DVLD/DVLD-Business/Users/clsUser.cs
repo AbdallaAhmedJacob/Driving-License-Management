@@ -175,14 +175,17 @@ namespace DVLD.Business.Users
 
         private bool _UpdateUser()
         {
-            if (clsUserData.IsExistUserName(UserName))
+            if (!clsUserValidation.ValidateUserInfo(PersonID,
+                                                  UserName,
+                                                  Password,
+                                                  out string errorMessage))
             {
                 // ex
 
                 return false;
             }
 
-            if(clsUserData.UpdateUser(UserID,UserName,Password,Permissions,IsActive))
+            if(clsUserData.UpdateUser(UserID, PersonID,UserName,Password,Permissions,IsActive))
             {
                 return true;
             }

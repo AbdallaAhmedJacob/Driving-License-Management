@@ -19,38 +19,16 @@ namespace DVLD.DataAccess.Applcations
                 Console.WriteLine();
             }
         }
-    
 
-        //public static bool UpdateApplcationType(int applcationTypeID, ref string title, ref decimal fees)
-        //{
-        //    int result = 0;
 
-        //    try
-        //    {
-        //        using (SqlConnection connection = new SqlConnection(ConnectionString))
-        //        {
-        //            string sqlString = @"UPDATE tblApplcationTypes
-        //                                     SET Title = @title,
-        //                                         Fees = @fees,                                                     
-        //                                     WHERE ApplcationTypeID = @applcationTypeID";
+        public static void UpdateApplicationType()
+        {
+            int Id = 1;
+            string title = "New Local Driving license Service";
+            decimal fees = 15;
 
-        //            using (SqlCommand command = new SqlCommand(sqlString, connection))
-        //            {
-        //                command.Parameters.AddWithValue("@applcationTypeID", applcationTypeID);
-        //                command.Parameters.AddWithValue("@title", title);
-        //                command.Parameters.AddWithValue("@fees", fees);
-
-        //                result = command.ExecuteNonQuery();                        
-        //            }
-        //        }
-        //    }
-        //    catch
-        //    {
-
-        //    }
-
-        //    return result > 0;
-        //}
+            clsApplicationTypeData.UpdateApplicationType(Id, ref title, ref fees);
+        }
 
     }
 }

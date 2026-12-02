@@ -61,6 +61,9 @@ namespace DataAccessTest
             //======================================================
 
             clsApplicationTypeDataTests.GetAllApplicationTypes_ReturnAllApplicationTypes();
+            clsApplicationTypeDataTests.UpdateApplicationType();
+            clsApplicationTypeDataTests.GetAllApplicationTypes_ReturnAllApplicationTypes();
+
         }
     }
 }

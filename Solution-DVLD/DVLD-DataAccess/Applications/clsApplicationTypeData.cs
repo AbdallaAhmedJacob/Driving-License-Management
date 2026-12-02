@@ -34,7 +34,7 @@ namespace DVLD.DataAccess.Applcations
             return dtApplicationTypes;
         }
 
-        public static bool UpdateApplcationType(int applicationTypeID, ref string title, ref decimal fees)
+        public static bool UpdateApplicationType(int applicationTypeID, ref string title, ref decimal fees)
         {
             int result = 0;
 
@@ -42,14 +42,16 @@ namespace DVLD.DataAccess.Applcations
             {
                 using (SqlConnection connection = new SqlConnection(ConnectionString))
                 {
-                    string sqlString = @"UPDATE tblApplcationTypes
-                                             SET ApplcationTypeTitle = @title,
-                                                 ApplcationTypeFees = @fees,                                                     
-                                             WHERE ApplcationTypeID = @applcationTypeID";
+                    connection.Open();
+
+                    string sqlString = @"UPDATE tblApplicationTypes
+                                             SET ApplicationTypeTitle = @title,
+                                                 ApplicationFees = @fees                                                   
+                                             WHERE ApplicationTypeID = @applicationTypeID";
 
                     using (SqlCommand command = new SqlCommand(sqlString, connection))
                     {
-                        command.Parameters.AddWithValue("@applcationTypeID", applicationTypeID);
+                        command.Parameters.AddWithValue("@applicationTypeID", applicationTypeID);
                         command.Parameters.AddWithValue("@title", title);
                         command.Parameters.AddWithValue("@fees", fees);
 

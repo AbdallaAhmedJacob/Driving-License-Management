@@ -1,4 +1,5 @@
 ﻿using DataAccessTest;
+using DVLD.DataAccess.Applcations;
 using DVLD.DataAccess.CountryDataAccess;
 using DVLD.DataAccess.PeopleDataAccess;
 using DVLD.DataAccess.Test.PeopleDataAccessTest;
@@ -45,7 +46,7 @@ namespace DataAccessTest
             //clsUserDataTest.UpdateUser_AddUserData_ReturnBoolean();
             //clsUserDataTest.DeleteUser_SetUserId_ReturnBoolean();
             //clsUserDataTest.GetUserByID_SetUserID_ReturnUserData(11);
-            clsUserDataTest.GetUserByUserName_SetUserName_ReturnUserData("User1");
+            //clsUserDataTest.GetUserByUserName_SetUserName_ReturnUserData("User1");
 
 
             //======================================================
@@ -54,6 +55,12 @@ namespace DataAccessTest
 
             //clsCountryDataAccessTest.GetAllContris_ReturnAllCountry();
 
+
+            //======================================================
+            // ApplcationTypes Tests
+            //======================================================
+
+            clsApplicationTypeDataTests.GetAllApplicationTypes_ReturnAllApplicationTypes();
         }
     }
 }

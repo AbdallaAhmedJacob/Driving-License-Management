@@ -91,7 +91,7 @@ namespace DVLD.DataAccess.Test.PeopleDataAccessTest
 
         internal static void UpdateUser_AddUserData_ReturnBoolean()
         {
-            Console.WriteLine(clsUserData.UpdateUser(10, "user89", "123456789", 1, false));
+            //Console.WriteLine(clsUserData.UpdateUser(10, "user89", "123456789", 1, false));
         }
 
         internal static void DeleteUser_SetUserId_ReturnBoolean()

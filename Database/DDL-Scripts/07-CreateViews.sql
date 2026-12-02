@@ -39,3 +39,14 @@ AS
 GO
 
 -- SELECT * FROM vwUsers;
+
+
+CREATE VIEW vwApplicationTypes
+AS
+	SELECT A.ApplicationTypeID AS 'ID',
+		   A.ApplicationTypeTitle AS 'Title',
+		   A.ApplicationFees AS 'Fees'
+	FROM tblApplicationTypes A
+GO
+
+SELECT * FROM vwApplicationTypes;

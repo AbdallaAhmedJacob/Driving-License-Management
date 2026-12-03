@@ -1,4 +1,5 @@
 ﻿using DataAccessTest;
+using DVLD.Business.Applications;
 using DVLD.Business.Country;
 using DVLD.Business.Test.Auth;
 using DVLD.Business.Test.PeopleTest;
@@ -28,8 +29,10 @@ namespace DVLD.Business.Test
             //clsUserTest.DeleteUser_SetUserID_ReturnBoolean();
 
 
-            clsAuthTests.Login_SetUserNameAndPassword_ReturnBoolean();
-            clsAuthTests.SignOut_ReturnBoolean();
+            //clsAuthTests.Login_SetUserNameAndPassword_ReturnBoolean();
+            //clsAuthTests.SignOut_ReturnBoolean();
+
+            clsApplicationTypesTests.GetAllAplications_ReturnAll();
 
         }
     }

@@ -43,6 +43,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Applications\clsApplicationTypesTests.cs" />
     <Compile Include="AuthTests\clsAuthTests.cs" />
     <Compile Include="CountriesTest\clsCountriesTest.cs" />
     <Compile Include="PeopleTest\clsPersonTest.cs" />

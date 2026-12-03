@@ -6,6 +6,7 @@ using System.Windows.Forms;
 using DVLD.WinForms.People.Controls;
 using DVLD.WinForms.Users.Controls;
 using static DVLD.Business.Auth.clsAuth;
+using DVLD.WinForms.Applications;
 
 namespace DVLD.WinForms.Forms
 {
@@ -78,6 +79,12 @@ namespace DVLD.WinForms.Forms
         private void chengPasswordToolStripMenuItem_Click(object sender, EventArgs e)
         {
             frmChangePassword form = new frmChangePassword(CurrentUser.UserID);
+            form.ShowDialog();
+        }
+
+        private void manageApplicationTypesToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Form form = new frmApplicationTypes();
             form.ShowDialog();
         }
     }

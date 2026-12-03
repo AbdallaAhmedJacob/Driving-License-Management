@@ -52,6 +52,12 @@ namespace DVLD.WinForms.Cntrols
             get { return txtSearch.Visible; }
             set { txtSearch.Visible = value; }
         }
+
+        public bool IsPanalToolParVisible
+        {
+            get { return pnlToolbar.Visible; }
+            set { pnlToolbar.Visible = value; }
+        }
         
         public string[] NumericFilterFields { get; set; }
 

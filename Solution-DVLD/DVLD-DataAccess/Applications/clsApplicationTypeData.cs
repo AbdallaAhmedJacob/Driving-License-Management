@@ -1,6 +1,8 @@
-﻿using static DVLD.DataAccess.Settings.DataAccessSettings;
+﻿using DVLD.DataAccess.Settings;
+using System;
 using System.Data;
 using System.Data.SqlClient;
+using static DVLD.DataAccess.Settings.DataAccessSettings;
 
 namespace DVLD.DataAccess.Applcations
 {
@@ -21,7 +23,7 @@ namespace DVLD.DataAccess.Applcations
                     {
                         using (SqlDataReader reader = command.ExecuteReader())
                         {
-                            dtApplicationTypes.Load(reader);                           
+                            dtApplicationTypes.Load(reader);
                         }
                     }
                 }
@@ -34,7 +36,51 @@ namespace DVLD.DataAccess.Applcations
             return dtApplicationTypes;
         }
 
-        public static bool UpdateApplicationType(int applicationTypeID, ref string title, ref decimal fees)
+        public static bool GetApplicationTypeByID(ref short? ID,
+                                                  ref string Title,
+                                                  ref decimal Fees)
+        {
+            bool IsFound = false;
+            if (ID == null || ID < 1) return IsFound;
+
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(ConnectionString))
+                {
+                    string sql = @"SELECT ApplicationTypeID,
+                                  ApplicationTypeTitle,
+                                  ApplicationFees
+                           FROM tblApplicationTypes 
+                           WHERE ApplicationTypeID = @ApplicationTypeID";
+
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@ApplicationTypeID", ID);
+
+                        connection.Open();
+                        using (SqlDataReader reader = command.ExecuteReader())
+                            if (reader.Read())
+                            {
+                                ID = (byte)reader["ApplicationTypeID"];
+                                Title = (string)reader["ApplicationTypeTitle"];
+                                Fees = (decimal)reader["ApplicationFees"];
+
+                                IsFound = true;
+                            }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+
+            }
+
+
+            return IsFound;
+        }
+
+
+        public static bool UpdateApplicationType(int applicationTypeID, string title, decimal fees)
         {
             int result = 0;
 
@@ -55,7 +101,7 @@ namespace DVLD.DataAccess.Applcations
                         command.Parameters.AddWithValue("@title", title);
                         command.Parameters.AddWithValue("@fees", fees);
 
-                        result = command.ExecuteNonQuery();                        
+                        result = command.ExecuteNonQuery();
                     }
                 }
             }
@@ -66,6 +112,5 @@ namespace DVLD.DataAccess.Applcations
 
             return result > 0;
         }
-
     }
 }

@@ -15,7 +15,7 @@ namespace DVLD.WinForms.Applications
 {
     public partial class frmApplicationTypes : frmBase
     {
-        DataTable _dtApplicationTypes = clsApplicationTypes.GetAllApplicationTypes();
+        DataTable _dtApplicationTypes = clsApplicationType.GetAllApplicationTypes();
 
         public frmApplicationTypes()
         {
@@ -31,9 +31,19 @@ namespace DVLD.WinForms.Applications
             PopulateContextMenuStrip();
         }
 
+        private void Refrish()
+        {
+            DataTable _dtApplicationTypes = clsApplicationType.GetAllApplicationTypes();
+            usrManagementScreen.DataSource = _dtApplicationTypes;
+            usrManagementScreen.RecordsCount = _dtApplicationTypes.Rows.Count;
+        }
+
         private void Edit_Click(object sender, EventArgs e)
         {
-
+            clsApplicationType applicationType = clsApplicationType.FindApplicationTypeByID((short)usrManagementScreen.SelectedID);
+            frmUpdateApplicationType frmUpdate = new frmUpdateApplicationType(applicationType);
+            frmUpdate.OnUpdatingApplicationType = Refrish;
+            frmUpdate.ShowDialog();
         }
 
         private void PopulateContextMenuStrip()

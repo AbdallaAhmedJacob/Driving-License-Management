@@ -30,6 +30,11 @@
         {
             this.menuMain = new System.Windows.Forms.MenuStrip();
             this.menuApplications = new System.Windows.Forms.ToolStripMenuItem();
+            this.drivingLicenseToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.manageApplicationsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.detainLicensesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.manageApplicationTypesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.manageTestsTypesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.menuPeople = new System.Windows.Forms.ToolStripMenuItem();
             this.menuDrivers = new System.Windows.Forms.ToolStripMenuItem();
             this.menuUsers = new System.Windows.Forms.ToolStripMenuItem();
@@ -39,11 +44,6 @@
             this.signOutToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.pnlFooter = new System.Windows.Forms.Panel();
             this.pnlContent = new System.Windows.Forms.Panel();
-            this.drivingLicenseToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.manageApplicationsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.detainLicensesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.manageApplicationTypesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.manageTestsTypesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.menuMain.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -75,7 +75,38 @@
             this.manageTestsTypesToolStripMenuItem});
             this.menuApplications.Name = "menuApplications";
             this.menuApplications.Size = new System.Drawing.Size(114, 24);
-            this.menuApplications.Text = "Applications ";
+            this.menuApplications.Text = "&Applications ";
+            // 
+            // drivingLicenseToolStripMenuItem
+            // 
+            this.drivingLicenseToolStripMenuItem.Name = "drivingLicenseToolStripMenuItem";
+            this.drivingLicenseToolStripMenuItem.Size = new System.Drawing.Size(276, 26);
+            this.drivingLicenseToolStripMenuItem.Text = "Driving Licenses Services ";
+            // 
+            // manageApplicationsToolStripMenuItem
+            // 
+            this.manageApplicationsToolStripMenuItem.Name = "manageApplicationsToolStripMenuItem";
+            this.manageApplicationsToolStripMenuItem.Size = new System.Drawing.Size(276, 26);
+            this.manageApplicationsToolStripMenuItem.Text = "Manage Applications";
+            // 
+            // detainLicensesToolStripMenuItem
+            // 
+            this.detainLicensesToolStripMenuItem.Name = "detainLicensesToolStripMenuItem";
+            this.detainLicensesToolStripMenuItem.Size = new System.Drawing.Size(276, 26);
+            this.detainLicensesToolStripMenuItem.Text = "Detain Licenses";
+            // 
+            // manageApplicationTypesToolStripMenuItem
+            // 
+            this.manageApplicationTypesToolStripMenuItem.Name = "manageApplicationTypesToolStripMenuItem";
+            this.manageApplicationTypesToolStripMenuItem.Size = new System.Drawing.Size(276, 26);
+            this.manageApplicationTypesToolStripMenuItem.Text = "Manage Application Types";
+            this.manageApplicationTypesToolStripMenuItem.Click += new System.EventHandler(this.manageApplicationTypesToolStripMenuItem_Click);
+            // 
+            // manageTestsTypesToolStripMenuItem
+            // 
+            this.manageTestsTypesToolStripMenuItem.Name = "manageTestsTypesToolStripMenuItem";
+            this.manageTestsTypesToolStripMenuItem.Size = new System.Drawing.Size(276, 26);
+            this.manageTestsTypesToolStripMenuItem.Text = "Manage Tests Types";
             // 
             // menuPeople
             // 
@@ -147,37 +178,6 @@
             this.pnlContent.Padding = new System.Windows.Forms.Padding(20);
             this.pnlContent.Size = new System.Drawing.Size(780, 510);
             this.pnlContent.TabIndex = 3;
-            // 
-            // drivingLicenseToolStripMenuItem
-            // 
-            this.drivingLicenseToolStripMenuItem.Name = "drivingLicenseToolStripMenuItem";
-            this.drivingLicenseToolStripMenuItem.Size = new System.Drawing.Size(276, 26);
-            this.drivingLicenseToolStripMenuItem.Text = "Driving Licenses Services ";
-            // 
-            // manageApplicationsToolStripMenuItem
-            // 
-            this.manageApplicationsToolStripMenuItem.Name = "manageApplicationsToolStripMenuItem";
-            this.manageApplicationsToolStripMenuItem.Size = new System.Drawing.Size(276, 26);
-            this.manageApplicationsToolStripMenuItem.Text = "Manage Applications";
-            // 
-            // detainLicensesToolStripMenuItem
-            // 
-            this.detainLicensesToolStripMenuItem.Name = "detainLicensesToolStripMenuItem";
-            this.detainLicensesToolStripMenuItem.Size = new System.Drawing.Size(276, 26);
-            this.detainLicensesToolStripMenuItem.Text = "Detain Licenses";
-            // 
-            // manageApplicationTypesToolStripMenuItem
-            // 
-            this.manageApplicationTypesToolStripMenuItem.Name = "manageApplicationTypesToolStripMenuItem";
-            this.manageApplicationTypesToolStripMenuItem.Size = new System.Drawing.Size(276, 26);
-            this.manageApplicationTypesToolStripMenuItem.Text = "Manage Application Types";
-            this.manageApplicationTypesToolStripMenuItem.Click += new System.EventHandler(this.manageApplicationTypesToolStripMenuItem_Click);
-            // 
-            // manageTestsTypesToolStripMenuItem
-            // 
-            this.manageTestsTypesToolStripMenuItem.Name = "manageTestsTypesToolStripMenuItem";
-            this.manageTestsTypesToolStripMenuItem.Size = new System.Drawing.Size(276, 26);
-            this.manageTestsTypesToolStripMenuItem.Text = "Manage Tests Types";
             // 
             // frmMain
             // 

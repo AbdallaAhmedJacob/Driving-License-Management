@@ -7,7 +7,7 @@ namespace DVLD.Business.Applications
     {
         public static void GetAllAplications_ReturnAll()
         {
-            DataTable dataTable = clsApplicationTypes.GetAllApplicationTypes();
+            DataTable dataTable = clsApplicationType.GetAllApplicationTypes();
 
             for (int i = 0; i < dataTable.Rows.Count; i++)
             {
